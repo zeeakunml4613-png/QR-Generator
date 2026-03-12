@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryzee QR Generator</title>
+<style>
+body{font-family:Arial, sans-serif;margin:0;background:white;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#1e73ff;color:white;text-align:center;padding:18px;font-size:24px;font-weight:bold;}
+.container{flex:1;width:92%;max-width:650px;margin:auto;text-align:center;padding:15px;}
+h2{font-size:22px;}
+input{width:75%;max-width:420px;padding:12px;font-size:15px;border:2px solid #1e73ff;border-radius:8px;margin-top:10px;}
+.buttonBox{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:15px;}
+button{width:220px;padding:14px;font-size:16px;border:none;background:#1e73ff;color:white;border-radius:10px;cursor:pointer;}
+button:hover{background:#0f5de2;}
+#qrBox{margin-top:18px;padding:18px;border:2px dashed #1e73ff;border-radius:12px;display:inline-block;min-width:200px;min-height:200px;}
+#qr img{width:200px !important;height:200px !important;}
+.info{margin-top:30px;text-align:left;background:#f4f8ff;padding:18px;border-radius:10px;border:1px solid #dbe7ff;font-size:15px;}
+.info h3{color:#1e73ff;}
+footer{background:#1e73ff;color:white;text-align:center;padding:12px;font-weight:bold;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header>QR Code Generator</header>
+
+<div class="container">
+
+<h2>Buat QR Code Anda</h2>
+<p>Masukkan teks atau link untuk membuat QR Code</p>
+
+<input id="text" placeholder="Masukkan link atau teks">
+
+<div class="buttonBox">
+
+<button onclick="generateQR()">Create QR</button>
+
+<div id="qrBox">
+<div id="qr"></div>
+</div>
+
+<button onclick="downloadQR()">Download QR</button>
+
+</div>
+
+<div class="info">
+
+<h3>Tentang Website</h3>
+<p>Website ini adalah generator QR Code gratis yang memungkinkan pengguna membuat QR Code dari teks maupun link dengan cepat dan mudah digunakan di semua perangkat.</p>
+
+<h3>Kegunaan QR Code</h3>
+<ul>
+<li>Membagikan link website</li>
+<li>Menyimpan teks</li>
+<li>Promosi bisnis</li>
+<li>Berbagi informasi secara cepat</li>
+</ul>
+
+<h3>Cara Menggunakan</h3>
+<ol>
+<li>Masukkan teks atau link</li>
+<li>Klik Create QR</li>
+<li>QR Code akan muncul</li>
+<li>Scan menggunakan kamera HP</li>
+<li>Download jika ingin menyimpan QR</li>
+</ol>
+
+</div>
+
+</div>
+
+<footer>by ryzee</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+function generateQR(){
+let text=document.getElementById("text").value;
+document.getElementById("qr").innerHTML="";
+new QRCode(document.getElementById("qr"),{text:text,width:200,height:200});
+}
+function downloadQR(){
+let img=document.querySelector("#qr img");
+if(!img){alert("Buat QR dulu!");return;}
+let link=document.createElement("a");
+link.href=img.src;
+link.download="qr-ryzee.png";
+link.click();
+}
+</script>
+
+</body>
+</html>
